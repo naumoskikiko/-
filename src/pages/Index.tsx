@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
@@ -8,6 +10,16 @@ import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
 
 const Index = () => {
+  const [searchParams] = useSearchParams();
+  const searchQuery = searchParams.get('search');
+  const [showSearchResults, setShowSearchResults] = useState(false);
+
+  useEffect(() => {
+    if (searchQuery) {
+      setShowSearchResults(true);
+    }
+  }, [searchQuery]);
+
   const categories = [
     {
       name: 'Цевки',
@@ -72,27 +84,61 @@ const Index = () => {
     }
   ];
 
+  const getFilteredCategories = () => {
+    if (!searchQuery) return categories;
+    return categories.filter(category => 
+      category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      category.description.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  };
+
   return (
     <div>
       <Header />
       
-      {/* Hero section */}
-      <Hero />
+      {/* Search Results Section */}
+      {showSearchResults && (
+        <section className="py-8 bg-gray-100">
+          <div className="container mx-auto px-4">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Резултати за: "{searchQuery}"
+            </h2>
+            <p className="text-gray-600">
+              {getFilteredCategories().length > 0 
+                ? `Пронајдени се ${getFilteredCategories().length} категории` 
+                : 'Нема пронајдени резултати'}
+            </p>
+            <Button 
+              variant="outline" 
+              onClick={() => setShowSearchResults(false)}
+              className="mt-4"
+            >
+              Прикажи ги сите категории
+            </Button>
+          </div>
+        </section>
+      )}
+
+      {/* Hero section - hide when showing search results */}
+      {!showSearchResults && <Hero />}
 
       {/* Categories section */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Категории производи
+              {showSearchResults ? 'Резултати од пребарувањето' : 'Категории производи'}
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Погледнете го нашиот комплетен асортиман на водоводни и канализациски производи
+              {showSearchResults 
+                ? 'Категории кои одговараат на вашето пребарување'
+                : 'Погледнете го нашиот комплетен асортиман на водоводни и канализациски производи'
+              }
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {categories.map((category) => (
+            {getFilteredCategories().map((category) => (
               <Link key={category.name} to={category.link}>
                 <Card className="group hover:shadow-lg transition-shadow duration-300">
                   <div className="relative overflow-hidden">
@@ -122,57 +168,70 @@ const Index = () => {
               </Link>
             ))}
           </div>
+
+          {getFilteredCategories().length === 0 && showSearchResults && (
+            <div className="text-center py-12">
+              <p className="text-gray-600 mb-4">Нема пронајдени категории за вашето пребарување.</p>
+              <Button onClick={() => setShowSearchResults(false)}>
+                Прикажи ги сите категории
+              </Button>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Services section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Зошто да изберете Шерет?
+      {/* Services section - hide when showing search results */}
+      {!showSearchResults && (
+        <section className="py-16 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                Зошто да изберете Шерет?
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Обезбедуваме комплетни решенија за сите ваши водоводни потреби
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {services.map((service, index) => (
+                <Card key={index} className="text-center">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 bg-plumbing-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                      <span className="text-white font-bold text-lg">{index + 1}</span>
+                    </div>
+                    <h3 className="font-semibold text-lg mb-3">{service.title}</h3>
+                    <p className="text-gray-600 text-sm">{service.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* CTA section - hide when showing search results */}
+      {!showSearchResults && (
+        <section className="py-16 plumbing-gradient text-white">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
+              Потребна ви помош со избор на производи?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Обезбедуваме комплетни решенија за сите ваши водоводни потреби
+            <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
+              Нашиот тим од експерти е подготвен да ви помогне да изберете 
+              најсоодветни решенија за вашите потреби
             </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" variant="secondary" asChild>
+                <Link to="/contact">Контактирајте нè</Link>
+              </Button>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-plumbing-blue" asChild>
+                <Link to="/about">Дознајте повеќе</Link>
+              </Button>
+            </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service, index) => (
-              <Card key={index} className="text-center">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 bg-plumbing-blue rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white font-bold text-lg">{index + 1}</span>
-                  </div>
-                  <h3 className="font-semibold text-lg mb-3">{service.title}</h3>
-                  <p className="text-gray-600 text-sm">{service.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA section */}
-      <section className="py-16 plumbing-gradient text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-            Потребна ви помош со избор на производи?
-          </h2>
-          <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
-            Нашиот тим од експерти е подготвен да ви помогне да изберете 
-            најсоодветни решенија за вашите потреби
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="secondary" asChild>
-              <Link to="/contact">Контактирајте нè</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-plumbing-blue" asChild>
-              <Link to="/about">Дознајте повеќе</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <Footer />
     </div>

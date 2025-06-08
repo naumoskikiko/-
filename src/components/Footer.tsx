@@ -30,7 +30,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center text-gray-300">
                 <Phone className="w-4 h-4 mr-2" />
-                <span>+389 48 XXX XXX</span>
+                <span>+389 48 523 099</span>
               </div>
               <div className="flex items-center text-gray-300">
                 <Clock className="w-4 h-4 mr-2" />
@@ -58,7 +58,6 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><Link to="/about" className="text-gray-300 hover:text-white">За нас</Link></li>
               <li><Link to="/contact" className="text-gray-300 hover:text-white">Контакт</Link></li>
-              <li><Link to="/blog" className="text-gray-300 hover:text-white">Блог</Link></li>
             </ul>
           </div>
         </div>

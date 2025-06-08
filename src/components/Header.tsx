@@ -1,11 +1,13 @@
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Search, Phone, User, Settings } from 'lucide-react';
+import { Search, Phone, User } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
 
   const categories = [
     { name: 'Цевки', nameEn: 'Pipes', path: '/category/pipes' },
@@ -16,6 +18,30 @@ const Header = () => {
     { name: 'Додатоци', nameEn: 'Accessories', path: '/category/accessories' }
   ];
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      // Simple search implementation - redirect to appropriate category
+      const query = searchQuery.toLowerCase().trim();
+      const matchedCategory = categories.find(cat => 
+        cat.name.toLowerCase().includes(query) || 
+        cat.nameEn.toLowerCase().includes(query)
+      );
+      
+      if (matchedCategory) {
+        navigate(matchedCategory.path);
+      } else {
+        // For now, just redirect to homepage with search parameter
+        navigate(`/?search=${encodeURIComponent(searchQuery)}`);
+      }
+      setSearchQuery('');
+    }
+  };
+
+  const handleProfileClick = () => {
+    window.open('https://www.facebook.com/profile.php?id=100090123581318', '_blank');
+  };
+
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
       {/* Top bar */}
@@ -24,7 +50,7 @@ const Header = () => {
           <div className="flex items-center space-x-4">
             <span className="flex items-center">
               <Phone className="w-4 h-4 mr-1" />
-              +389 48 XXX XXX
+              +389 48 523 099
             </span>
             <span>Прилеп, Македонија</span>
           </div>
@@ -49,30 +75,37 @@ const Header = () => {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-plumbing-blue">Шерет</h1>
-              <p className="text-sm text-gray-600">Водовод и канализација</p>
+              <p className="text-sm text-gray-600">плочки, санитарија, ламинати и водоводни материјали</p>
             </div>
           </Link>
 
           {/* Search bar */}
           <div className="flex-1 max-w-md mx-8">
-            <div className="relative">
+            <form onSubmit={handleSearch} className="relative">
               <input
                 type="text"
                 placeholder="Пребарај производи..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-plumbing-blue focus:border-transparent"
               />
-              <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
-            </div>
+              <button 
+                type="submit"
+                className="absolute left-3 top-2.5 h-5 w-5 text-gray-400 hover:text-plumbing-blue"
+              >
+                <Search className="h-5 w-5" />
+              </button>
+            </form>
           </div>
 
           {/* Action buttons */}
           <div className="flex items-center space-x-4">
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" onClick={handleProfileClick}>
               <User className="w-4 h-4 mr-2" />
               Профил
             </Button>
-            <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue">
-              Контакт
+            <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue" asChild>
+              <Link to="/contact">Контакт</Link>
             </Button>
           </div>
         </div>
@@ -95,9 +128,6 @@ const Header = () => {
                   {category.name}
                 </Link>
               ))}
-              <Link to="/blog" className="text-gray-700 hover:text-plumbing-blue font-medium">
-                Блог
-              </Link>
             </div>
           </div>
         </div>
