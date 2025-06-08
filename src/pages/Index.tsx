@@ -1,12 +1,180 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import Hero from '@/components/Hero';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Link } from 'react-router-dom';
 
 const Index = () => {
+  const categories = [
+    {
+      name: 'Цевки',
+      description: 'PVC, полиетилен, бакар и мултислојни цевки',
+      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
+      link: '/category/pipes',
+      productCount: '50+ производи'
+    },
+    {
+      name: 'Славини',
+      description: 'Кујнски, за бања и специјални славини',
+      image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
+      link: '/category/faucets',
+      productCount: '80+ производи'
+    },
+    {
+      name: 'Фитинзи',
+      description: 'Колена, мурови, редукции и приклучоци',
+      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
+      link: '/category/fittings',
+      productCount: '100+ производи'
+    },
+    {
+      name: 'Бојлери',
+      description: 'Електрични и гасни бојлери за топла вода',
+      image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop',
+      link: '/category/water-heaters',
+      productCount: '25+ производи'
+    },
+    {
+      name: 'Санитарии',
+      description: 'Тоалетни шоли, мијалници, кади и тушеви',
+      image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
+      link: '/category/sanitary-ware',
+      productCount: '60+ производи'
+    },
+    {
+      name: 'Додатоци',
+      description: 'Алати, лепила, заптивачи и останати додатоци',
+      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
+      link: '/category/accessories',
+      productCount: '40+ производи'
+    }
+  ];
+
+  const services = [
+    {
+      title: 'Професионални совети',
+      description: 'Нашиот тим од експерти ќе ви помогне да изберете најдобри решенија'
+    },
+    {
+      title: 'Брза достава',
+      description: 'Достава во Прилеп во рок од 24 часа'
+    },
+    {
+      title: 'Конкурентни цени',
+      description: 'Најдобри цени на пазарот со можност за попуст при поголеми количини'
+    },
+    {
+      title: 'Квалитетни брендови',
+      description: 'Работиме само со познати и проверени светски производители'
+    }
+  ];
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div>
+      <Header />
+      
+      {/* Hero section */}
+      <Hero />
+
+      {/* Categories section */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Категории производи
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Погледнете го нашиот комплетен асортиман на водоводни и канализациски производи
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {categories.map((category) => (
+              <Link key={category.name} to={category.link}>
+                <Card className="group hover:shadow-lg transition-shadow duration-300">
+                  <div className="relative overflow-hidden">
+                    <img 
+                      src={category.image}
+                      alt={category.name}
+                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <Badge className="absolute top-4 right-4 bg-white text-plumbing-blue">
+                      {category.productCount}
+                    </Badge>
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-semibold mb-2 group-hover:text-plumbing-blue transition-colors">
+                      {category.name}
+                    </h3>
+                    <p className="text-gray-600 mb-4">{category.description}</p>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      className="group-hover:bg-plumbing-blue group-hover:text-white"
+                    >
+                      Прегледај →
+                    </Button>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Зошто да изберете Шерет?
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Обезбедуваме комплетни решенија за сите ваши водоводни потреби
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service, index) => (
+              <Card key={index} className="text-center">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 bg-plumbing-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span className="text-white font-bold text-lg">{index + 1}</span>
+                  </div>
+                  <h3 className="font-semibold text-lg mb-3">{service.title}</h3>
+                  <p className="text-gray-600 text-sm">{service.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA section */}
+      <section className="py-16 plumbing-gradient text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-6">
+            Потребна ви помош со избор на производи?
+          </h2>
+          <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
+            Нашиот тим од експерти е подготвен да ви помогне да изберете 
+            најсоодветни решенија за вашите потреби
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" variant="secondary" asChild>
+              <Link to="/contact">Контактирајте нè</Link>
+            </Button>
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-plumbing-blue" asChild>
+              <Link to="/about">Дознајте повеќе</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 };
