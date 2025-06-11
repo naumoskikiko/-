@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,6 +9,10 @@ import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
 import PipesCategory from "./pages/PipesCategory";
 import FaucetsCategory from "./pages/FaucetsCategory";
+import FittingsCategory from "./pages/FittingsCategory";
+import WaterHeatersCategory from "./pages/WaterHeatersCategory";
+import SanitaryWareCategory from "./pages/SanitaryWareCategory";
+import AccessoriesCategory from "./pages/AccessoriesCategory";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,10 +30,10 @@ const App = () => (
           <Route path="/admin" element={<Admin />} />
           <Route path="/category/pipes" element={<PipesCategory />} />
           <Route path="/category/faucets" element={<FaucetsCategory />} />
-          <Route path="/category/fittings" element={<div className="min-h-screen flex items-center justify-center"><div className="text-center"><h1 className="text-2xl font-bold mb-4">Фитинзи категорија</h1><p>Оваа страница е во развој</p></div></div>} />
-          <Route path="/category/water-heaters" element={<div className="min-h-screen flex items-center justify-center"><div className="text-center"><h1 className="text-2xl font-bold mb-4">Бојлери категорија</h1><p>Оваа страница е во развој</p></div></div>} />
-          <Route path="/category/sanitary-ware" element={<div className="min-h-screen flex items-center justify-center"><div className="text-center"><h1 className="text-2xl font-bold mb-4">Санитарии категорија</h1><p>Оваа страница е во развој</p></div></div>} />
-          <Route path="/category/accessories" element={<div className="min-h-screen flex items-center justify-center"><div className="text-center"><h1 className="text-2xl font-bold mb-4">Додатоци категорија</h1><p>Оваа страница е во развој</p></div></div>} />
+          <Route path="/category/fittings" element={<FittingsCategory />} />
+          <Route path="/category/water-heaters" element={<WaterHeatersCategory />} />
+          <Route path="/category/sanitary-ware" element={<SanitaryWareCategory />} />
+          <Route path="/category/accessories" element={<AccessoriesCategory />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
