@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Search, Phone, User } from 'lucide-react';
+import { Search, Phone, User, Settings } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -57,6 +57,7 @@ const Header = () => {
           <div className="flex items-center space-x-4">
             <Link to="/about" className="hover:text-blue-200">За нас</Link>
             <Link to="/contact" className="hover:text-blue-200">Контакт</Link>
+            <Link to="/admin" className="hover:text-blue-200">Администрација</Link>
           </div>
         </div>
       </div>
@@ -103,6 +104,12 @@ const Header = () => {
             <Button variant="outline" size="sm" onClick={handleProfileClick}>
               <User className="w-4 h-4 mr-2" />
               Профил
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/admin">
+                <Settings className="w-4 h-4 mr-2" />
+                Админ
+              </Link>
             </Button>
             <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue" asChild>
               <Link to="/contact">Контакт</Link>

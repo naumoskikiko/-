@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Admin from "./pages/Admin";
 import PipesCategory from "./pages/PipesCategory";
 import FaucetsCategory from "./pages/FaucetsCategory";
 import NotFound from "./pages/NotFound";
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="/category/pipes" element={<PipesCategory />} />
           <Route path="/category/faucets" element={<FaucetsCategory />} />
           <Route path="/category/fittings" element={<div className="min-h-screen flex items-center justify-center"><div className="text-center"><h1 className="text-2xl font-bold mb-4">Фитинзи категорија</h1><p>Оваа страница е во развој</p></div></div>} />
