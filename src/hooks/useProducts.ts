@@ -17,18 +17,25 @@ export const useProducts = (categorySlug?: string) => {
         `)
         .order('name');
 
-      if (categorySlug) {
-        query = query.eq('categories.slug', categorySlug);
-      }
-      
-      const { data, error } = await query;
+      // First get all products with their categories
+      const { data: allProducts, error } = await query;
       
       if (error) {
         console.error('Error fetching products:', error);
         throw error;
       }
+
+      // If no category filter is specified, return all products
+      if (!categorySlug) {
+        return allProducts;
+      }
+
+      // Filter products by category slug
+      const filteredProducts = allProducts?.filter(product => 
+        product.categories?.slug === categorySlug
+      ) || [];
       
-      return data;
+      return filteredProducts;
     },
   });
 };
