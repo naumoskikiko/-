@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Header from '@/components/Header';
@@ -8,62 +7,19 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
+import { useCategories } from '@/hooks/useCategories';
 
 const Index = () => {
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams.get('search');
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const { data: categories, isLoading } = useCategories();
 
   useEffect(() => {
     if (searchQuery) {
       setShowSearchResults(true);
     }
   }, [searchQuery]);
-
-  const categories = [
-    {
-      name: 'Цевки',
-      description: 'PVC, полиетилен, бакар и мултислојни цевки',
-      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
-      link: '/category/pipes',
-      productCount: '50+ производи'
-    },
-    {
-      name: 'Славини',
-      description: 'Кујнски, за бања и специјални славини',
-      image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
-      link: '/category/faucets',
-      productCount: '80+ производи'
-    },
-    {
-      name: 'Фитинзи',
-      description: 'Колена, мурови, редукции и приклучоци',
-      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
-      link: '/category/fittings',
-      productCount: '100+ производи'
-    },
-    {
-      name: 'Бојлери',
-      description: 'Електрични и гасни бојлери за топла вода',
-      image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop',
-      link: '/category/water-heaters',
-      productCount: '25+ производи'
-    },
-    {
-      name: 'Санитарии',
-      description: 'Тоалетни шоли, мијалници, кади и тушеви',
-      image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
-      link: '/category/sanitary-ware',
-      productCount: '60+ производи'
-    },
-    {
-      name: 'Додатоци',
-      description: 'Алати, лепила, заптивачи и останати додатоци',
-      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
-      link: '/category/accessories',
-      productCount: '40+ производи'
-    }
-  ];
 
   const services = [
     {
@@ -85,12 +41,39 @@ const Index = () => {
   ];
 
   const getFilteredCategories = () => {
+    if (!categories) return [];
     if (!searchQuery) return categories;
     return categories.filter(category => 
       category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      category.description.toLowerCase().includes(searchQuery.toLowerCase())
+      category.description?.toLowerCase().includes(searchQuery.toLowerCase())
     );
   };
+
+  const getCategoryImage = (slug: string) => {
+    const imageMap: Record<string, string> = {
+      'pipes': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
+      'faucets': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
+      'fittings': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
+      'water-heaters': 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop',
+      'sanitary-ware': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
+      'accessories': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop'
+    };
+    return imageMap[slug] || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop';
+  };
+
+  if (isLoading) {
+    return (
+      <div>
+        <Header />
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center">
+            <p className="text-gray-600">Се вчитуваат категориите...</p>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -139,16 +122,16 @@ const Index = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {getFilteredCategories().map((category) => (
-              <Link key={category.name} to={category.link}>
+              <Link key={category.id} to={`/category/${category.slug}`}>
                 <Card className="group hover:shadow-lg transition-shadow duration-300">
                   <div className="relative overflow-hidden">
                     <img 
-                      src={category.image}
+                      src={getCategoryImage(category.slug)}
                       alt={category.name}
                       className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <Badge className="absolute top-4 right-4 bg-white text-plumbing-blue">
-                      {category.productCount}
+                      Категорија
                     </Badge>
                   </div>
                   <CardContent className="p-6">
