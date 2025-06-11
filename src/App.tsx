@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,7 +7,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Company from "./pages/Company";
 import Admin from "./pages/Admin";
+import ProductDetail from "./pages/ProductDetail";
 import PipesCategory from "./pages/PipesCategory";
 import FaucetsCategory from "./pages/FaucetsCategory";
 import FittingsCategory from "./pages/FittingsCategory";
@@ -27,7 +30,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/company" element={<Company />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/category/pipes" element={<PipesCategory />} />
           <Route path="/category/faucets" element={<FaucetsCategory />} />
           <Route path="/category/fittings" element={<FittingsCategory />} />

@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { useCategories } from '@/hooks/useCategories';
 import { useAddProduct } from '@/hooks/useProductMutations';
 import { useToast } from '@/hooks/use-toast';
+import ImageUpload from './ImageUpload';
 
 const ProductForm = () => {
   const [formData, setFormData] = useState({
@@ -113,13 +114,10 @@ const ProductForm = () => {
           </div>
 
           <div>
-            <Label htmlFor="image_url">URL на слика</Label>
-            <Input
-              id="image_url"
-              type="url"
+            <Label>Слика на производот</Label>
+            <ImageUpload
               value={formData.image_url}
-              onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-              placeholder="https://example.com/image.jpg"
+              onChange={(url) => setFormData({ ...formData, image_url: url })}
             />
           </div>
 
