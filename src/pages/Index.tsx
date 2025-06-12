@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Header from '@/components/Header';
@@ -163,7 +164,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Services section - hide when showing search results */}
+      {/* Why choose us section - hide when showing search results */}
       {!showSearchResults && (
         <section className="py-16 bg-white">
           <div className="container mx-auto px-4">
