@@ -2,6 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
   const featuredProducts = [
@@ -43,15 +44,14 @@ const Hero = () => {
                 <span className="block text-blue-200">водоводни решенија</span>
               </h1>
               <p className="text-xl mb-8 text-blue-100">
-                Широк асортиман на квалитетни производи за водовод и канализација. 
-                Обслужуваме и професионалци и домаќинства во Прилеп и околината.
+                Широк асортиман на квалитетни производи за плочки, санитарија, ламинати и водоводни материјали. Бесплатна достава во Прилеп
               </p>
-              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center lg:justify-start">
                 <Button size="lg" variant="secondary" className="text-plumbing-blue">
                   Прегледај производи
                 </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-plumbing-blue">
-                  Контактирај нè
+                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-plumbing-blue" asChild>
+                  <Link to="/contact">Контактирај за нарачка</Link>
                 </Button>
               </div>
             </div>
@@ -62,11 +62,7 @@ const Hero = () => {
                 <ul className="space-y-3">
                   <li className="flex items-center">
                     <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>Над 20 години искуство</span>
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>Најквалитетни светски брендови</span>
+                    <span>Со 27 години искуство</span>
                   </li>
                   <li className="flex items-center">
                     <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
@@ -74,7 +70,15 @@ const Hero = () => {
                   </li>
                   <li className="flex items-center">
                     <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>Професионален сервис</span>
+                    <span>Пријателска и транспарентна комуникација</span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
+                    <span>100% задоволни клиенти</span>
+                  </li>
+                  <li className="flex items-center">
+                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
+                    <span>Брза и сигурна достава низ цела Македонија</span>
                   </li>
                 </ul>
               </div>

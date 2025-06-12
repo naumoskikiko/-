@@ -33,3 +33,25 @@ export const useAddProduct = () => {
     },
   });
 };
+
+export const useDeleteProduct = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (productId: string) => {
+      const { error } = await supabase
+        .from('products')
+        .delete()
+        .eq('id', productId);
+
+      if (error) {
+        console.error('Error deleting product:', error);
+        throw error;
+      }
+    },
+    onSuccess: () => {
+      // Invalidate and refetch products data
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+    },
+  });
+};
