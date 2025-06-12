@@ -16,8 +16,8 @@ const Company = () => {
   const [showLogin, setShowLogin] = useState(false);
   const { toast } = useToast();
 
-  const ADMIN_EMAIL = 'admin@sheret.mk'; // This should be configured
-  const ADMIN_PASSWORD = 'admin123'; // This should be more secure
+  const ADMIN_EMAIL = 'hristijannaumoski3@gmail.com';
+  const ADMIN_PASSWORD = 'Sheret1998$';
 
   const handleAdminLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,7 +119,7 @@ const Company = () => {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="admin@sheret.mk"
+                      placeholder="hristijannaumoski3@gmail.com"
                       required
                     />
                   </div>

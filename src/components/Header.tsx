@@ -42,16 +42,23 @@ const Header = () => {
     window.open('https://www.facebook.com/profile.php?id=100090123581318', '_blank');
   };
 
+  const handlePhoneClick = () => {
+    window.location.href = 'tel:+38948523099';
+  };
+
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
       {/* Top bar */}
       <div className="bg-plumbing-blue text-white py-2">
         <div className="container mx-auto px-4 flex justify-between items-center text-sm">
           <div className="flex items-center space-x-4">
-            <span className="flex items-center">
+            <button 
+              onClick={handlePhoneClick}
+              className="flex items-center hover:text-blue-200 transition-colors"
+            >
               <Phone className="w-4 h-4 mr-1" />
               +389 48 523 099
-            </span>
+            </button>
             <span>Прилеп, Македонија</span>
           </div>
           <div className="flex items-center space-x-4">

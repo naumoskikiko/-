@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom';
 import { Phone, MapPin, Clock } from 'lucide-react';
 
 const Footer = () => {
+  const handlePhoneClick = () => {
+    window.location.href = 'tel:+38948523099';
+  };
+
   return (
     <footer className="bg-gray-900 text-white">
       <div className="container mx-auto px-4 py-12">
@@ -26,15 +30,20 @@ const Footer = () => {
             <div className="space-y-2">
               <div className="flex items-center text-gray-300">
                 <MapPin className="w-4 h-4 mr-2" />
-                <span>Прилеп, Македонија</span>
+                <span>Херој Карпош 48, 7500 Прилеп, Македонија</span>
               </div>
               <div className="flex items-center text-gray-300">
                 <Phone className="w-4 h-4 mr-2" />
-                <span>+389 48 523 099</span>
+                <button 
+                  onClick={handlePhoneClick}
+                  className="hover:text-white transition-colors"
+                >
+                  +389 48 523 099
+                </button>
               </div>
               <div className="flex items-center text-gray-300">
                 <Clock className="w-4 h-4 mr-2" />
-                <span>Пон-Пет: 8:00-17:00, Саб: 8:00-13:00</span>
+                <span>Пон-Пет: 8:00-19:00, Саб: 8:00-16:00</span>
               </div>
             </div>
           </div>
@@ -52,7 +61,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Company links */}
           <div>
             <h4 className="text-lg font-semibold mb-4">Компанија</h4>
             <ul className="space-y-2">
