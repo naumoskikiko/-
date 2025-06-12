@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -113,35 +114,41 @@ const CategoryPage = ({ title, description, categorySlug }: CategoryPageProps) =
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {sortedProducts.map((product) => (
             <Card key={product.id} className="group hover:shadow-lg transition-shadow duration-300">
-              <div className="relative overflow-hidden">
-                <img 
-                  src={product.image_url || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop'}
-                  alt={product.name}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                {!product.in_stock && (
-                  <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-                    <Badge variant="destructive">Нема на залиха</Badge>
-                  </div>
-                )}
-                {product.in_stock && (
-                  <Badge className="absolute top-4 left-4 bg-green-600">
-                    На залиха
-                  </Badge>
-                )}
-              </div>
+              <Link to={`/product/${product.id}`}>
+                <div className="relative overflow-hidden">
+                  <img 
+                    src={product.image_url || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop'}
+                    alt={product.name}
+                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  {!product.in_stock && (
+                    <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                      <Badge variant="destructive">Нема на залиха</Badge>
+                    </div>
+                  )}
+                  {product.in_stock && (
+                    <Badge className="absolute top-4 left-4 bg-green-600">
+                      На залиха
+                    </Badge>
+                  )}
+                </div>
+              </Link>
               <CardContent className="p-4">
-                <h3 className="font-semibold mb-2 line-clamp-2">{product.name}</h3>
+                <Link to={`/product/${product.id}`}>
+                  <h3 className="font-semibold mb-2 line-clamp-2 hover:text-plumbing-blue transition-colors">{product.name}</h3>
+                </Link>
                 <p className="text-gray-600 text-sm mb-3 line-clamp-2">{product.description}</p>
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-plumbing-blue">{product.price} ден</span>
-                  <Button 
-                    size="sm" 
-                    className="bg-plumbing-blue hover:bg-plumbing-dark-blue"
-                    disabled={!product.in_stock}
-                  >
-                    Детали
-                  </Button>
+                  <Link to={`/product/${product.id}`}>
+                    <Button 
+                      size="sm" 
+                      className="bg-plumbing-blue hover:bg-plumbing-dark-blue"
+                      disabled={!product.in_stock}
+                    >
+                      Детали
+                    </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>
