@@ -24,8 +24,11 @@ const Footer = () => {
               <h3 className="text-xl font-bold">Шерет</h3>
             </div>
             <p className="text-gray-300 mb-4 max-w-md">
-              Водечки добавувач на водоводни и канализациски решенија во Прилеп. 
-              Со над 20 години искуство, ние обезбедуваме квалитетни производи и професионални услуги.
+              Водечки дистрибутер на плочки, санитарија, ламинати и водоводни решенија во Прилеп. 
+              Со над 27 години искуство, обезбедуваме квалитетни производи и професионална услуга.
+            </p>
+            <p className="text-gray-300 mb-4 text-sm">
+              27 години доверба во плочки, санитарија, ламинати и водоводни решенија.
             </p>
             <div className="space-y-2">
               <div className="flex items-center text-gray-300">
@@ -57,6 +60,7 @@ const Footer = () => {
               <li><Link to="/category/faucets" className="text-gray-300 hover:text-white">Славини</Link></li>
               <li><Link to="/category/water-heaters" className="text-gray-300 hover:text-white">Бојлери</Link></li>
               <li><Link to="/category/sanitary-ware" className="text-gray-300 hover:text-white">Санитарии</Link></li>
+              <li><Link to="/category/tiles-laminates" className="text-gray-300 hover:text-white">Плочки и Ламинати</Link></li>
               <li><Link to="/category/accessories" className="text-gray-300 hover:text-white">Додатоци</Link></li>
             </ul>
           </div>

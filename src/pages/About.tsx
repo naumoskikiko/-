@@ -17,7 +17,7 @@ const About = () => {
                 За Шерет
               </h1>
               <p className="text-xl text-gray-600">
-                Од 2000 година, водечки добавувач на водоводни и канализациски решенија во Прилеп
+                Од 1998 година, водечки дистрибутер на плочки, санитарија, ламинати и водоводни решенија во Прилеп
               </p>
             </div>
           </div>
@@ -28,25 +28,23 @@ const About = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">Нашата приказна</h2>
+              <h3 className="text-xl font-semibold text-gray-800 mb-4">Шерет – Традиција и Квалитет од 1998 година</h3>
               <div className="space-y-4 text-gray-600">
                 <p>
-                  Шерет е основан во 2000 година како семејна фирма со визија да обезбеди 
-                  квалитетни водоводни и канализациски решенија за граѓаните на Прилеп и околината.
+                  Шерет е основан во 1998 година како семејна фирма со јасна визија – да обезбеди 
+                  квалитетни плочки, санитарија, ламинати и водоводни материјали за граѓаните на Прилеп и околината.
                 </p>
                 <p>
-                  Почнувајќи како мала продавница, денес сме еден од водечките добавувачи 
-                  во регионот, со широк асортиман на производи од најпознатите светски брендови.
-                </p>
-                <p>
-                  Нашата мисија е да обезбедиме професионални решенија кои ќе одговорат 
-                  на потребите и на професионалните водоинсталатери и на домаќинствата.
+                  Започнавме како мала продавница, а денес, со повеќе од 27 години искуство, сме еден од 
+                  водечките дистрибутери во регионот. Нудиме широк асортиман на квалитетни производи – 
+                  се што е потребно за уредување на домот: плочки, санитарија, ламинати и водоводни материјали.
                 </p>
               </div>
             </div>
             
             <div className="relative">
               <img 
-                src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop"
+                src="/lovable-uploads/0fa07993-a81b-4605-bab4-ccef8c33dd00.png"
                 alt="Шерет продавница"
                 className="rounded-lg shadow-lg w-full h-full object-cover"
               />
@@ -56,7 +54,7 @@ const About = () => {
           {/* Values */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">Наши вредности</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card className="text-center">
                 <CardContent className="p-8">
                   <div className="w-16 h-16 bg-plumbing-blue rounded-full flex items-center justify-center mx-auto mb-4">
@@ -73,25 +71,12 @@ const About = () => {
               <Card className="text-center">
                 <CardContent className="p-8">
                   <div className="w-16 h-16 bg-plumbing-blue rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white text-2xl font-bold">С</span>
-                  </div>
-                  <h3 className="text-xl font-semibold mb-4">Сервис</h3>
-                  <p className="text-gray-600">
-                    Нашиот тим од експерти е секогаш подготвен да ви помогне 
-                    со професионални совети и поддршка.
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="text-center">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-plumbing-blue rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-white text-2xl font-bold">Д</span>
                   </div>
                   <h3 className="text-xl font-semibold mb-4">Доверба</h3>
                   <p className="text-gray-600">
-                    Со над 20 години искуство, изградивме репутација на доверлив 
-                    партнер за сите водоводни потреби.
+                    Со над 27 години искуство, изградивме репутација на доверлив 
+                    партнер за сите потреби за плочки, санитарија, ламинати и водоводни материјали.
                   </p>
                 </CardContent>
               </Card>
@@ -102,7 +87,7 @@ const About = () => {
           <div className="bg-plumbing-blue rounded-lg text-white p-8 mb-16">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
-                <div className="text-3xl font-bold mb-2">20+</div>
+                <div className="text-3xl font-bold mb-2">27+</div>
                 <div className="text-blue-200">Години искуство</div>
               </div>
               <div>
@@ -127,7 +112,7 @@ const About = () => {
               Нашиот професионален тим од експерти е подготвен да ви помогне 
               во изборот на најсоодветните решенија за вашите потреби. 
               Секој член од тимот има долгогодишно искуство во областа на 
-              водоводни и канализациски системи.
+              плочки, санитарија, ламинати и водоводни материјали.
             </p>
           </div>
         </div>
