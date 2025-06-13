@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Search, Phone, Menu, X, Facebook, Instagram } from 'lucide-react';
+import { Search, Menu, X, Facebook, Instagram } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,8 +15,8 @@ const Header = () => {
     { name: 'Славини', nameEn: 'Faucets', path: '/category/faucets' },
     { name: 'Бојлери', nameEn: 'Water Heaters', path: '/category/water-heaters' },
     { name: 'Санитарии', nameEn: 'Sanitary Ware', path: '/category/sanitary-ware' },
-    { name: 'Плочки', nameEn: 'Tiles', path: '/category/tiles-laminates' },
-    { name: 'Ламинати', nameEn: 'Laminates', path: '/category/tiles-laminates' },
+    { name: 'Плочки', nameEn: 'Tiles', path: '/category/tiles' },
+    { name: 'Ламинати', nameEn: 'Laminates', path: '/category/laminates' },
     { name: 'Додатоци', nameEn: 'Accessories', path: '/category/accessories' }
   ];
 
@@ -48,24 +48,13 @@ const Header = () => {
     window.open('https://www.instagram.com/sheret1998/', '_blank');
   };
 
-  const handlePhoneClick = () => {
-    window.location.href = 'tel:+38948523099';
-  };
-
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
-      {/* Top bar */}
+      {/* Top bar - removed phone number */}
       <div className="bg-plumbing-blue text-white py-2">
         <div className="container mx-auto px-4 flex justify-between items-center text-sm">
           <div className="flex items-center space-x-4">
-            <button 
-              onClick={handlePhoneClick}
-              className="flex items-center hover:text-blue-200 transition-colors"
-            >
-              <Phone className="w-4 h-4 mr-1" />
-              <span className="hidden sm:inline">+389 48 523 099</span>
-            </button>
-            <span className="hidden md:inline">Прилеп, Македонија</span>
+            <span className="hidden sm:inline">Прилеп, Македонија</span>
           </div>
           <div className="hidden md:flex items-center space-x-4">
             <Link to="/about" className="hover:text-blue-200">За нас</Link>
@@ -75,21 +64,21 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Main header */}
+      {/* Main header - improved layout */}
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3">
-            <div className="w-12 h-12 bg-plumbing-blue rounded-lg flex items-center justify-center">
+          {/* Logo - improved layout */}
+          <Link to="/" className="flex items-center space-x-3 min-w-0 flex-shrink-0">
+            <div className="w-12 h-12 bg-plumbing-blue rounded-lg flex items-center justify-center flex-shrink-0">
               <img 
                 src="/lovable-uploads/327f0faf-cd17-4301-b439-a1030a14cef4.png" 
                 alt="Шерет лого" 
                 className="w-8 h-8"
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-xl md:text-2xl font-bold text-plumbing-blue">Шерет</h1>
-              <p className="text-xs md:text-sm text-gray-600">плочки, санитарија, ламинати и водоводни материјали</p>
+              <p className="text-xs md:text-sm text-gray-600 leading-tight">плочки, санитарија, ламинати и водоводни материјали</p>
             </div>
           </Link>
 
@@ -113,7 +102,7 @@ const Header = () => {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center space-x-2 md:space-x-4">
+          <div className="flex items-center space-x-2 md:space-x-4 flex-shrink-0">
             <Button variant="outline" size="sm" onClick={handleFacebookClick} className="hidden md:flex">
               <Facebook className="w-4 h-4 mr-2" />
               Facebook

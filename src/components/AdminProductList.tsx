@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Trash2 } from 'lucide-react';
 import { useProducts } from '@/hooks/useProducts';
 import { useDeleteProduct } from '@/hooks/useProductMutations';
@@ -13,6 +14,18 @@ const AdminProductList = () => {
   const { data: products, isLoading } = useProducts(selectedCategory === 'all' ? undefined : selectedCategory);
   const deleteProductMutation = useDeleteProduct();
   const { toast } = useToast();
+
+  const categories = [
+    { value: 'all', label: 'Сите категории' },
+    { value: 'pipes', label: 'Цевки' },
+    { value: 'fittings', label: 'Фитинзи' },
+    { value: 'faucets', label: 'Славини' },
+    { value: 'water-heaters', label: 'Бојлери' },
+    { value: 'sanitary-ware', label: 'Санитарии' },
+    { value: 'tiles', label: 'Плочки' },
+    { value: 'laminates', label: 'Ламинати' },
+    { value: 'accessories', label: 'Додатоци' }
+  ];
 
   const handleDeleteProduct = async (productId: string, productName: string) => {
     if (window.confirm(`Дали сте сигурни дека сакате да го избришете производот "${productName}"?`)) {
@@ -48,7 +61,21 @@ const AdminProductList = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Листа на производи ({products?.length || 0})</CardTitle>
+        <CardTitle className="flex items-center justify-between">
+          <span>Листа на производи ({products?.length || 0})</span>
+          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+            <SelectTrigger className="w-48">
+              <SelectValue placeholder="Изберете категорија" />
+            </SelectTrigger>
+            <SelectContent>
+              {categories.map((category) => (
+                <SelectItem key={category.value} value={category.value}>
+                  {category.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
