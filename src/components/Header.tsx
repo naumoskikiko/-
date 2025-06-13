@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Search, Phone, User, Menu, X } from 'lucide-react';
+import { Search, Phone, Menu, X, Facebook, Instagram } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,7 +15,8 @@ const Header = () => {
     { name: 'Славини', nameEn: 'Faucets', path: '/category/faucets' },
     { name: 'Бојлери', nameEn: 'Water Heaters', path: '/category/water-heaters' },
     { name: 'Санитарии', nameEn: 'Sanitary Ware', path: '/category/sanitary-ware' },
-    { name: 'Плочки и Ламинати', nameEn: 'Tiles and Laminates', path: '/category/tiles-laminates' },
+    { name: 'Плочки', nameEn: 'Tiles', path: '/category/tiles-laminates' },
+    { name: 'Ламинати', nameEn: 'Laminates', path: '/category/tiles-laminates' },
     { name: 'Додатоци', nameEn: 'Accessories', path: '/category/accessories' }
   ];
 
@@ -39,8 +40,12 @@ const Header = () => {
     }
   };
 
-  const handleProfileClick = () => {
+  const handleFacebookClick = () => {
     window.open('https://www.facebook.com/profile.php?id=100090123581318', '_blank');
+  };
+
+  const handleInstagramClick = () => {
+    window.open('https://www.instagram.com/sheret1998/', '_blank');
   };
 
   const handlePhoneClick = () => {
@@ -109,9 +114,13 @@ const Header = () => {
 
           {/* Action buttons */}
           <div className="flex items-center space-x-2 md:space-x-4">
-            <Button variant="outline" size="sm" onClick={handleProfileClick} className="hidden md:flex">
-              <User className="w-4 h-4 mr-2" />
-              Профил
+            <Button variant="outline" size="sm" onClick={handleFacebookClick} className="hidden md:flex">
+              <Facebook className="w-4 h-4 mr-2" />
+              Facebook
+            </Button>
+            <Button variant="outline" size="sm" onClick={handleInstagramClick} className="hidden md:flex">
+              <Instagram className="w-4 h-4 mr-2" />
+              Instagram
             </Button>
             <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue" asChild>
               <Link to="/contact">Контакт</Link>
@@ -176,8 +185,13 @@ const Header = () => {
               <Link to="/about" className="text-gray-700 hover:text-plumbing-blue py-2" onClick={() => setIsMenuOpen(false)}>За нас</Link>
               <Link to="/contact" className="text-gray-700 hover:text-plumbing-blue py-2" onClick={() => setIsMenuOpen(false)}>Контакт</Link>
               <Link to="/company" className="text-gray-700 hover:text-plumbing-blue py-2" onClick={() => setIsMenuOpen(false)}>Компанија</Link>
-              <button onClick={handleProfileClick} className="text-left text-gray-700 hover:text-plumbing-blue py-2">
-                Профил
+              <button onClick={handleFacebookClick} className="text-left text-gray-700 hover:text-plumbing-blue py-2 flex items-center">
+                <Facebook className="w-4 h-4 mr-2" />
+                Facebook
+              </button>
+              <button onClick={handleInstagramClick} className="text-left text-gray-700 hover:text-plumbing-blue py-2 flex items-center">
+                <Instagram className="w-4 h-4 mr-2" />
+                Instagram
               </button>
             </div>
           </div>
