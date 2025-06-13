@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Search, Phone, User } from 'lucide-react';
+import { Search, Phone, User, Menu, X } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,6 +15,7 @@ const Header = () => {
     { name: 'Славини', nameEn: 'Faucets', path: '/category/faucets' },
     { name: 'Бојлери', nameEn: 'Water Heaters', path: '/category/water-heaters' },
     { name: 'Санитарии', nameEn: 'Sanitary Ware', path: '/category/sanitary-ware' },
+    { name: 'Плочки и Ламинати', nameEn: 'Tiles and Laminates', path: '/category/tiles-laminates' },
     { name: 'Додатоци', nameEn: 'Accessories', path: '/category/accessories' }
   ];
 
@@ -57,11 +58,11 @@ const Header = () => {
               className="flex items-center hover:text-blue-200 transition-colors"
             >
               <Phone className="w-4 h-4 mr-1" />
-              +389 48 523 099
+              <span className="hidden sm:inline">+389 48 523 099</span>
             </button>
-            <span>Прилеп, Македонија</span>
+            <span className="hidden md:inline">Прилеп, Македонија</span>
           </div>
-          <div className="flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-4">
             <Link to="/about" className="hover:text-blue-200">За нас</Link>
             <Link to="/contact" className="hover:text-blue-200">Контакт</Link>
             <Link to="/company" className="hover:text-blue-200">Компанија</Link>
@@ -82,14 +83,14 @@ const Header = () => {
               />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-plumbing-blue">Шерет</h1>
-              <p className="text-sm text-gray-600">плочки, санитарија, ламинати и водоводни материјали</p>
+              <h1 className="text-xl md:text-2xl font-bold text-plumbing-blue">Шерет</h1>
+              <p className="text-xs md:text-sm text-gray-600">плочки, санитарија, ламинати и водоводни материјали</p>
             </div>
           </Link>
 
-          {/* Search bar */}
-          <div className="flex-1 max-w-md mx-8">
-            <form onSubmit={handleSearch} className="relative">
+          {/* Search bar - hidden on mobile */}
+          <div className="hidden lg:flex flex-1 max-w-md mx-8">
+            <form onSubmit={handleSearch} className="relative w-full">
               <input
                 type="text"
                 placeholder="Пребарај производи..."
@@ -107,35 +108,77 @@ const Header = () => {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center space-x-4">
-            <Button variant="outline" size="sm" onClick={handleProfileClick}>
+          <div className="flex items-center space-x-2 md:space-x-4">
+            <Button variant="outline" size="sm" onClick={handleProfileClick} className="hidden md:flex">
               <User className="w-4 h-4 mr-2" />
               Профил
             </Button>
             <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue" asChild>
               <Link to="/contact">Контакт</Link>
             </Button>
+            
+            {/* Mobile menu button */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden p-2"
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
           </div>
+        </div>
+
+        {/* Mobile search bar */}
+        <div className="lg:hidden mt-4">
+          <form onSubmit={handleSearch} className="relative">
+            <input
+              type="text"
+              placeholder="Пребарај производи..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-plumbing-blue focus:border-transparent"
+            />
+            <button 
+              type="submit"
+              className="absolute left-3 top-2.5 h-5 w-5 text-gray-400 hover:text-plumbing-blue"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+          </form>
         </div>
       </div>
 
       {/* Navigation menu */}
-      <nav className="bg-gray-50 border-t">
+      <nav className={`bg-gray-50 border-t ${isMenuOpen ? 'block' : 'hidden lg:block'}`}>
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between py-3">
-            <div className="flex space-x-8">
-              <Link to="/" className="text-gray-700 hover:text-plumbing-blue font-medium">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3">
+            <div className="flex flex-col lg:flex-row space-y-2 lg:space-y-0 lg:space-x-8">
+              <Link 
+                to="/" 
+                className="text-gray-700 hover:text-plumbing-blue font-medium py-2 lg:py-0"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 Почетна
               </Link>
               {categories.map((category) => (
                 <Link
                   key={category.path}
                   to={category.path}
-                  className="text-gray-700 hover:text-plumbing-blue font-medium"
+                  className="text-gray-700 hover:text-plumbing-blue font-medium py-2 lg:py-0"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   {category.name}
                 </Link>
               ))}
+            </div>
+            
+            {/* Mobile navigation links */}
+            <div className="flex flex-col lg:hidden space-y-2 mt-4 pt-4 border-t border-gray-200">
+              <Link to="/about" className="text-gray-700 hover:text-plumbing-blue py-2" onClick={() => setIsMenuOpen(false)}>За нас</Link>
+              <Link to="/contact" className="text-gray-700 hover:text-plumbing-blue py-2" onClick={() => setIsMenuOpen(false)}>Контакт</Link>
+              <Link to="/company" className="text-gray-700 hover:text-plumbing-blue py-2" onClick={() => setIsMenuOpen(false)}>Компанија</Link>
+              <button onClick={handleProfileClick} className="text-left text-gray-700 hover:text-plumbing-blue py-2">
+                Профил
+              </button>
             </div>
           </div>
         </div>

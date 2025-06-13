@@ -57,7 +57,8 @@ const Index = () => {
       'fittings': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
       'water-heaters': 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop',
       'sanitary-ware': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
-      'accessories': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop'
+      'accessories': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
+      'tiles-laminates': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop'
     };
     return imageMap[slug] || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop';
   };
@@ -116,7 +117,7 @@ const Index = () => {
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               {showSearchResults 
                 ? 'Категории кои одговараат на вашето пребарување'
-                : 'Погледнете го нашиот комплетен асортиман на водоводни и канализациски производи'
+                : 'Погледнете го нашиот комплетен асортиман на плочки, санитарија, ламинати и водоводни материјали'
               }
             </p>
           </div>
@@ -139,7 +140,6 @@ const Index = () => {
                     <h3 className="text-xl font-semibold mb-2 group-hover:text-plumbing-blue transition-colors">
                       {category.name}
                     </h3>
-                    <p className="text-gray-600 mb-4">{category.description}</p>
                     <Button 
                       variant="outline" 
                       size="sm"
@@ -173,7 +173,7 @@ const Index = () => {
                 Зошто да изберете Шерет?
               </h2>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Обезбедуваме комплетни решенија за сите ваши водоводни потреби
+                Сè на едно место – за водовод, плочки, санитарија и ламинати.
               </p>
             </div>
 

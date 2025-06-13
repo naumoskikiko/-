@@ -24,10 +24,10 @@ const Hero = () => {
     },
     {
       id: 3,
-      name: 'Бојлери',
-      description: 'Електрични бојлери за топла вода',
-      price: 'од 8.000 ден',
-      image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop',
+      name: 'Плочки за Бања',
+      description: 'Модерни плочки за бања и кујна',
+      price: 'од 800 ден/м²',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop',
       badge: 'Попуст'
     }
   ];
@@ -35,15 +35,15 @@ const Hero = () => {
   return (
     <section className="relative">
       {/* Main hero */}
-      <div className="plumbing-gradient text-white py-20">
+      <div className="plumbing-gradient text-white py-12 md:py-20">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="animate-fade-in text-center lg:text-left">
-              <h1 className="text-4xl lg:text-6xl font-bold mb-6">
+              <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold mb-4 md:mb-6">
                 Шерет
               </h1>
-              <p className="text-xl mb-8 text-blue-100">
-                Широк асортиман на квалитетни производи за плочки, санитарија, ламинати и водоводни материјали. Бесплатна достава во Прилеп
+              <p className="text-lg md:text-xl mb-6 md:mb-8 text-blue-100">
+                Водечки дистрибутер на плочки, санитарија, ламинати и водоводни решенија во Прилеп. Со над 27 години искуство, обезбедуваме квалитетни производи и професионална услуга.
               </p>
               <div className="flex justify-center lg:justify-start">
                 <Button size="lg" variant="secondary" className="text-plumbing-blue" asChild>
@@ -53,28 +53,28 @@ const Hero = () => {
             </div>
             
             <div className="relative">
-              <div className="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 text-center lg:text-left">
-                <h3 className="text-2xl font-semibold mb-4">Зошто да изберете Шерет?</h3>
+              <div className="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 md:p-8 text-center lg:text-left">
+                <h3 className="text-xl md:text-2xl font-semibold mb-4">27 години доверба во плочки, санитарија, ламинати и водоводни решенија.</h3>
                 <ul className="space-y-3">
                   <li className="flex items-center justify-center lg:justify-start">
-                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>Со 27 години искуство</span>
+                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3 flex-shrink-0"></div>
+                    <span className="text-sm md:text-base">Со 27 години искуство</span>
                   </li>
                   <li className="flex items-center justify-center lg:justify-start">
-                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>Конкурентни цени</span>
+                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3 flex-shrink-0"></div>
+                    <span className="text-sm md:text-base">Конкурентни цени</span>
                   </li>
                   <li className="flex items-center justify-center lg:justify-start">
-                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>Пријателска и транспарентна комуникација</span>
+                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3 flex-shrink-0"></div>
+                    <span className="text-sm md:text-base">Пријателска и транспарентна комуникација</span>
                   </li>
                   <li className="flex items-center justify-center lg:justify-start">
-                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>100% задоволни клиенти</span>
+                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3 flex-shrink-0"></div>
+                    <span className="text-sm md:text-base">100% задоволни клиенти</span>
                   </li>
                   <li className="flex items-center justify-center lg:justify-start">
-                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3"></div>
-                    <span>Брза и сигурна достава низ цела Македонија</span>
+                    <div className="w-2 h-2 bg-blue-200 rounded-full mr-3 flex-shrink-0"></div>
+                    <span className="text-sm md:text-base">Брза и сигурна достава низ цела Македонија</span>
                   </li>
                 </ul>
               </div>
@@ -84,18 +84,18 @@ const Hero = () => {
       </div>
 
       {/* Featured products */}
-      <div className="bg-white py-16">
+      <div className="bg-white py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
               Препорачани производи
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
               Погледнете ги нашите најпопуларни производи и специјални понуди
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {featuredProducts.map((product) => (
               <Card key={product.id} className="group hover:shadow-lg transition-shadow duration-300">
                 <div className="relative overflow-hidden">
@@ -108,11 +108,11 @@ const Hero = () => {
                     {product.badge}
                   </Badge>
                 </div>
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
-                  <p className="text-gray-600 mb-4">{product.description}</p>
+                <CardContent className="p-4 md:p-6">
+                  <h3 className="text-lg md:text-xl font-semibold mb-2">{product.name}</h3>
+                  <p className="text-gray-600 mb-4 text-sm md:text-base">{product.description}</p>
                   <div className="flex items-center justify-between">
-                    <span className="text-lg font-bold text-plumbing-blue">{product.price}</span>
+                    <span className="text-base md:text-lg font-bold text-plumbing-blue">{product.price}</span>
                     <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue">
                       Детали
                     </Button>
