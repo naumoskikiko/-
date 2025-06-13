@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Search, Menu, X, Facebook, Instagram } from 'lucide-react';
+import { Search, Menu, X, Facebook, Instagram, Phone } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -40,6 +40,10 @@ const Header = () => {
     }
   };
 
+  const handlePhoneClick = () => {
+    window.location.href = 'tel:+38948523099';
+  };
+
   const handleFacebookClick = () => {
     window.open('https://www.facebook.com/profile.php?id=100090123581318', '_blank');
   };
@@ -50,10 +54,18 @@ const Header = () => {
 
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
-      {/* Top bar - removed phone number */}
+      {/* Top bar with phone number */}
       <div className="bg-plumbing-blue text-white py-2">
         <div className="container mx-auto px-4 flex justify-between items-center text-sm">
           <div className="flex items-center space-x-4">
+            <button 
+              onClick={handlePhoneClick}
+              className="flex items-center space-x-1 hover:text-blue-200 transition-colors"
+            >
+              <Phone className="w-3 h-3" />
+              <span>+389 48 523 099</span>
+            </button>
+            <span className="hidden sm:inline text-blue-200">|</span>
             <span className="hidden sm:inline">Прилеп, Македонија</span>
           </div>
           <div className="hidden md:flex items-center space-x-4">
@@ -64,21 +76,21 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Main header - improved layout */}
+      {/* Main header */}
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          {/* Logo - improved layout */}
+          {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 min-w-0 flex-shrink-0">
-            <div className="w-12 h-12 bg-plumbing-blue rounded-lg flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 md:w-12 md:h-12 bg-plumbing-blue rounded-lg flex items-center justify-center flex-shrink-0">
               <img 
                 src="/lovable-uploads/327f0faf-cd17-4301-b439-a1030a14cef4.png" 
                 alt="Шерет лого" 
-                className="w-8 h-8"
+                className="w-6 h-6 md:w-8 md:h-8"
               />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl md:text-2xl font-bold text-plumbing-blue">Шерет</h1>
-              <p className="text-xs md:text-sm text-gray-600 leading-tight">плочки, санитарија, ламинати и водоводни материјали</p>
+              <h1 className="text-lg md:text-xl lg:text-2xl font-bold text-plumbing-blue">Шерет</h1>
+              <p className="text-xs md:text-sm text-gray-600 leading-tight hidden sm:block">плочки, санитарија, ламинати и водоводни материјали</p>
             </div>
           </Link>
 
@@ -102,7 +114,7 @@ const Header = () => {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center space-x-2 md:space-x-4 flex-shrink-0">
+          <div className="flex items-center space-x-2 md:space-x-3 flex-shrink-0">
             <Button variant="outline" size="sm" onClick={handleFacebookClick} className="hidden md:flex">
               <Facebook className="w-4 h-4 mr-2" />
               Facebook
@@ -111,7 +123,7 @@ const Header = () => {
               <Instagram className="w-4 h-4 mr-2" />
               Instagram
             </Button>
-            <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue" asChild>
+            <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue text-xs md:text-sm px-3 md:px-4" asChild>
               <Link to="/contact">Контакт</Link>
             </Button>
             
@@ -126,14 +138,14 @@ const Header = () => {
         </div>
 
         {/* Mobile search bar */}
-        <div className="lg:hidden mt-4">
+        <div className="lg:hidden mt-3">
           <form onSubmit={handleSearch} className="relative">
             <input
               type="text"
               placeholder="Пребарај производи..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-plumbing-blue focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-plumbing-blue focus:border-transparent text-sm"
             />
             <button 
               type="submit"

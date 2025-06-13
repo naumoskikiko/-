@@ -33,7 +33,7 @@ const Footer = () => {
             <div className="space-y-2">
               <div className="flex items-center text-gray-300">
                 <MapPin className="w-4 h-4 mr-2" />
-                <span>Херој Карпош 48, 7500 Прилеп, Македонија</span>
+                <span>Херој Карпош 43, 7500 Прилеп, Македонија</span>
               </div>
               <div className="flex items-center text-gray-300">
                 <Phone className="w-4 h-4 mr-2" />
@@ -60,7 +60,8 @@ const Footer = () => {
               <li><Link to="/category/faucets" className="text-gray-300 hover:text-white">Славини</Link></li>
               <li><Link to="/category/water-heaters" className="text-gray-300 hover:text-white">Бојлери</Link></li>
               <li><Link to="/category/sanitary-ware" className="text-gray-300 hover:text-white">Санитарии</Link></li>
-              <li><Link to="/category/tiles-laminates" className="text-gray-300 hover:text-white">Плочки и Ламинати</Link></li>
+              <li><Link to="/category/tiles" className="text-gray-300 hover:text-white">Плочки</Link></li>
+              <li><Link to="/category/laminates" className="text-gray-300 hover:text-white">Ламинати</Link></li>
               <li><Link to="/category/accessories" className="text-gray-300 hover:text-white">Додатоци</Link></li>
             </ul>
           </div>
