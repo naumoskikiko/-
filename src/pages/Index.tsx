@@ -58,7 +58,8 @@ const Index = () => {
       'water-heaters': 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop',
       'sanitary-ware': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
       'accessories': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
-      'tiles-laminates': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop'
+      'tiles': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop',
+      'laminates': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop'
     };
     return imageMap[slug] || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop';
   };
@@ -199,7 +200,7 @@ const Index = () => {
         <section className="py-16 plumbing-gradient text-white">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-              Потребна ви помош со избор на производи?
+              Потребна ви е помош за избор на производи?
             </h2>
             <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
               Нашиот тим од експерти е подготвен да ви помогне да изберете 

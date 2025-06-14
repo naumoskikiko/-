@@ -23,7 +23,6 @@ const Header = () => {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      // Simple search implementation - redirect to appropriate category
       const query = searchQuery.toLowerCase().trim();
       const matchedCategory = categories.find(cat => 
         cat.name.toLowerCase().includes(query) || 
@@ -33,7 +32,6 @@ const Header = () => {
       if (matchedCategory) {
         navigate(matchedCategory.path);
       } else {
-        // For now, just redirect to homepage with search parameter
         navigate(`/?search=${encodeURIComponent(searchQuery)}`);
       }
       setSearchQuery('');
@@ -77,15 +75,15 @@ const Header = () => {
       </div>
 
       {/* Main header */}
-      <div className="container mx-auto px-4 py-4">
+      <div className="container mx-auto px-4 py-3 md:py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 min-w-0 flex-shrink-0">
-            <div className="w-10 h-10 md:w-12 md:h-12 bg-plumbing-blue rounded-lg flex items-center justify-center flex-shrink-0">
+          <Link to="/" className="flex items-center space-x-2 md:space-x-3 min-w-0 flex-shrink-0">
+            <div className="w-8 h-8 md:w-12 md:h-12 bg-plumbing-blue rounded-lg flex items-center justify-center flex-shrink-0">
               <img 
                 src="/lovable-uploads/327f0faf-cd17-4301-b439-a1030a14cef4.png" 
                 alt="Шерет лого" 
-                className="w-6 h-6 md:w-8 md:h-8"
+                className="w-5 h-5 md:w-8 md:h-8"
               />
             </div>
             <div className="min-w-0">
@@ -114,7 +112,7 @@ const Header = () => {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center space-x-2 md:space-x-3 flex-shrink-0">
+          <div className="flex items-center space-x-1 md:space-x-3 flex-shrink-0">
             <Button variant="outline" size="sm" onClick={handleFacebookClick} className="hidden md:flex">
               <Facebook className="w-4 h-4 mr-2" />
               Facebook
@@ -123,16 +121,16 @@ const Header = () => {
               <Instagram className="w-4 h-4 mr-2" />
               Instagram
             </Button>
-            <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue text-xs md:text-sm px-3 md:px-4" asChild>
+            <Button size="sm" className="bg-plumbing-blue hover:bg-plumbing-dark-blue text-xs md:text-sm px-2 md:px-4" asChild>
               <Link to="/contact">Контакт</Link>
             </Button>
             
             {/* Mobile menu button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden p-2"
+              className="lg:hidden p-1 ml-2"
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
