@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Header from '@/components/Header';
@@ -9,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
 import { useCategories } from '@/hooks/useCategories';
+import { findMatchingCategory } from '@/utils/transliteration';
 
 const Index = () => {
   const [searchParams] = useSearchParams();
@@ -44,6 +44,20 @@ const Index = () => {
   const getFilteredCategories = () => {
     if (!categories) return [];
     if (!searchQuery) return categories;
+    
+    // Enhanced search using transliteration utility
+    const searchCategories = categories.map(cat => ({
+      ...cat,
+      name: cat.name,
+      nameEn: cat.name // Map to appropriate English names if needed
+    }));
+    
+    const exactMatch = findMatchingCategory(searchQuery, searchCategories);
+    if (exactMatch) {
+      return [exactMatch];
+    }
+    
+    // Fallback to original filtering logic
     return categories.filter(category => 
       category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       category.description?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -89,10 +103,13 @@ const Index = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Резултати за: "{searchQuery}"
             </h2>
-            <p className="text-gray-600">
+            <p className="text-gray-600 mb-2">
               {getFilteredCategories().length > 0 
                 ? `Пронајдени се ${getFilteredCategories().length} категории` 
                 : 'Нема пронајдени резултати'}
+            </p>
+            <p className="text-sm text-gray-500 mb-4">
+              💡 Совет: Можете да пребарувате на кирилица или латиница (пр. "plocki" за плочки)
             </p>
             <Button 
               variant="outline" 
@@ -156,7 +173,10 @@ const Index = () => {
 
           {getFilteredCategories().length === 0 && showSearchResults && (
             <div className="text-center py-12">
-              <p className="text-gray-600 mb-4">Нема пронајдени категории за вашето пребарување.</p>
+              <p className="text-gray-600 mb-2">Нема пронајдени категории за вашето пребарување.</p>
+              <p className="text-sm text-gray-500 mb-4">
+                Проверете дали сте го напишале правилно зборот или пробајте со други зборови.
+              </p>
               <Button onClick={() => setShowSearchResults(false)}>
                 Прикажи ги сите категории
               </Button>

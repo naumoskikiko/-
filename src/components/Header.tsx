@@ -3,10 +3,13 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Search, Menu, X, Facebook, Instagram, Phone } from 'lucide-react';
+import { findMatchingCategory, getSearchSuggestions } from '@/utils/transliteration';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
   const navigate = useNavigate();
 
   const categories = [
@@ -23,11 +26,7 @@ const Header = () => {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase().trim();
-      const matchedCategory = categories.find(cat => 
-        cat.name.toLowerCase().includes(query) || 
-        cat.nameEn.toLowerCase().includes(query)
-      );
+      const matchedCategory = findMatchingCategory(searchQuery, categories);
       
       if (matchedCategory) {
         navigate(matchedCategory.path);
@@ -35,7 +34,30 @@ const Header = () => {
         navigate(`/?search=${encodeURIComponent(searchQuery)}`);
       }
       setSearchQuery('');
+      setShowSuggestions(false);
     }
+  };
+
+  const handleSearchInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    
+    if (value.length >= 2) {
+      const newSuggestions = getSearchSuggestions(value, categories);
+      setSuggestions(newSuggestions);
+      setShowSuggestions(newSuggestions.length > 0);
+    } else {
+      setShowSuggestions(false);
+    }
+  };
+
+  const handleSuggestionClick = (suggestion: string) => {
+    const matchedCategory = categories.find(cat => cat.name === suggestion);
+    if (matchedCategory) {
+      navigate(matchedCategory.path);
+    }
+    setSearchQuery('');
+    setShowSuggestions(false);
   };
 
   const handlePhoneClick = () => {
@@ -64,7 +86,7 @@ const Header = () => {
               <span>+389 48 523 099</span>
             </button>
             <span className="hidden sm:inline text-blue-200">|</span>
-            <span className="hidden sm:inline">Прилеп, Македонија</span>
+            <span className="hidden sm:inline">Херој Карпош 43, Прилеп</span>
           </div>
           <div className="hidden md:flex items-center space-x-4">
             <Link to="/about" className="hover:text-blue-200">За нас</Link>
@@ -93,13 +115,17 @@ const Header = () => {
           </Link>
 
           {/* Search bar - hidden on mobile */}
-          <div className="hidden lg:flex flex-1 max-w-md mx-8">
+          <div className="hidden lg:flex flex-1 max-w-md mx-8 relative">
             <form onSubmit={handleSearch} className="relative w-full">
               <input
                 type="text"
-                placeholder="Пребарај производи..."
+                placeholder="Пребарај производи... (можете да пишувате и на латиница)"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={handleSearchInputChange}
+                onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+                onFocus={() => {
+                  if (suggestions.length > 0) setShowSuggestions(true);
+                }}
                 className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-plumbing-blue focus:border-transparent"
               />
               <button 
@@ -108,6 +134,21 @@ const Header = () => {
               >
                 <Search className="h-5 w-5" />
               </button>
+              
+              {/* Search suggestions dropdown */}
+              {showSuggestions && suggestions.length > 0 && (
+                <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg mt-1 z-50">
+                  {suggestions.map((suggestion, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleSuggestionClick(suggestion)}
+                      className="w-full px-4 py-2 text-left hover:bg-gray-100 first:rounded-t-lg last:rounded-b-lg border-b last:border-b-0"
+                    >
+                      <span className="text-gray-900">{suggestion}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </form>
           </div>
 
@@ -136,13 +177,17 @@ const Header = () => {
         </div>
 
         {/* Mobile search bar */}
-        <div className="lg:hidden mt-3">
+        <div className="lg:hidden mt-3 relative">
           <form onSubmit={handleSearch} className="relative">
             <input
               type="text"
-              placeholder="Пребарај производи..."
+              placeholder="Пребарај... (латиница или кирилица)"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={handleSearchInputChange}
+              onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+              onFocus={() => {
+                if (suggestions.length > 0) setShowSuggestions(true);
+              }}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-plumbing-blue focus:border-transparent text-sm"
             />
             <button 
@@ -151,6 +196,21 @@ const Header = () => {
             >
               <Search className="h-5 w-5" />
             </button>
+            
+            {/* Mobile search suggestions dropdown */}
+            {showSuggestions && suggestions.length > 0 && (
+              <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-lg shadow-lg mt-1 z-50">
+                {suggestions.map((suggestion, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleSuggestionClick(suggestion)}
+                    className="w-full px-4 py-2 text-left hover:bg-gray-100 first:rounded-t-lg last:rounded-b-lg border-b last:border-b-0"
+                  >
+                    <span className="text-gray-900">{suggestion}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </form>
         </div>
       </div>
