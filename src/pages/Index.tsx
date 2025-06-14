@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
 import { useCategories } from '@/hooks/useCategories';
+import { useFeaturedProducts } from '@/hooks/useFeaturedProducts';
 import { findMatchingCategory } from '@/utils/transliteration';
 
 const Index = () => {
@@ -15,6 +16,7 @@ const Index = () => {
   const searchQuery = searchParams.get('search');
   const [showSearchResults, setShowSearchResults] = useState(false);
   const { data: categories, isLoading } = useCategories();
+  const { data: featuredProducts, isLoading: isFeaturedLoading } = useFeaturedProducts();
 
   useEffect(() => {
     if (searchQuery) {
@@ -124,6 +126,61 @@ const Index = () => {
 
       {/* Hero section - hide when showing search results */}
       {!showSearchResults && <Hero />}
+
+      {/* Featured Products section - only show when not searching and when there are featured products */}
+      {!showSearchResults && featuredProducts && featuredProducts.length > 0 && (
+        <section className="py-16 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                Препорачани производи
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Нашите најпопуларни и најквалитетни производи за вашиот дом
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {featuredProducts.map((featuredProduct) => (
+                <Link key={featuredProduct.id} to={`/product/${featuredProduct.products.id}`}>
+                  <Card className="group hover:shadow-lg transition-shadow duration-300">
+                    <div className="relative overflow-hidden">
+                      <img 
+                        src={featuredProduct.products.image_url || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop'}
+                        alt={featuredProduct.products.name}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <Badge className="absolute top-4 right-4 bg-plumbing-blue text-white">
+                        Препорачано
+                      </Badge>
+                    </div>
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-semibold mb-2 group-hover:text-plumbing-blue transition-colors">
+                        {featuredProduct.products.name}
+                      </h3>
+                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                        {featuredProduct.products.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg font-bold text-plumbing-blue">
+                          {featuredProduct.products.price} ден
+                        </span>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="group-hover:bg-plumbing-blue group-hover:text-white"
+                        >
+                          Прегледај →
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Categories section */}
       <section className="py-16 bg-gray-50">
