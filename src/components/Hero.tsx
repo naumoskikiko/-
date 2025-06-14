@@ -35,7 +35,12 @@ const Hero = () => {
   return (
     <section className="relative">
       {/* Main hero */}
-      <div className="plumbing-gradient text-white py-12 md:py-20">
+      <div 
+        className="relative text-white py-12 md:py-20 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)), url('/lovable-uploads/aa9102d2-31ab-4be7-93fe-848d582d9005.png')`
+        }}
+      >
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="animate-fade-in text-center lg:text-left">
