@@ -102,18 +102,10 @@ const ProductDetail = () => {
                 size="lg" 
                 className="w-full bg-plumbing-blue hover:bg-plumbing-dark-blue"
                 disabled={!product.in_stock}
-              >
-                {product.in_stock ? 'Контактирај за нарачка' : 'Недостапен'}
-              </Button>
-              
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="w-full"
                 asChild
               >
                 <Link to="/contact">
-                  Контактирај за повеќе информации
+                  {product.in_stock ? 'Контактирај за нарачка' : 'Недостапен'}
                 </Link>
               </Button>
             </div>
