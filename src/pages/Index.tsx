@@ -68,16 +68,16 @@ const Index = () => {
 
   const getCategoryImage = (slug: string) => {
     const imageMap: Record<string, string> = {
-      'pipes': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
-      'faucets': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
-      'fittings': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
-      'water-heaters': 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop',
-      'sanitary-ware': 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=300&h=200&fit=crop',
-      'accessories': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop',
-      'tiles': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop',
-      'laminates': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=200&fit=crop'
+      'pipes': 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=300&fit=crop',
+      'faucets': 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=300&fit=crop',
+      'fittings': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+      'water-heaters': 'https://images.unsplash.com/photo-1622905810719-1cc9e0f02b09?w=400&h=300&fit=crop',
+      'sanitary-ware': 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop',
+      'accessories': 'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=400&h=300&fit=crop',
+      'tiles': 'https://images.unsplash.com/photo-1502005229762-cf1b2da7c1b6?w=400&h=300&fit=crop',
+      'laminates': 'https://images.unsplash.com/photo-1558618047-f4b511a285a5?w=400&h=300&fit=crop'
     };
-    return imageMap[slug] || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop';
+    return imageMap[slug] || 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=300&fit=crop';
   };
 
   if (isLoading) {
