@@ -9,18 +9,22 @@ import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
 import { useCategories } from '@/hooks/useCategories';
 import { useFeaturedProducts } from '@/hooks/useFeaturedProducts';
+import { useProductSearch } from '@/hooks/useProductSearch';
 import { findMatchingCategory } from '@/utils/transliteration';
 
 const Index = () => {
   const [searchParams] = useSearchParams();
-  const searchQuery = searchParams.get('search');
+  const searchQuery = searchParams.get('search') || '';
   const [showSearchResults, setShowSearchResults] = useState(false);
   const { data: categories, isLoading } = useCategories();
-  const { data: featuredProducts, isLoading: isFeaturedLoading } = useFeaturedProducts();
+  const { data: featuredProducts } = useFeaturedProducts();
+  const { data: searchedProducts, isLoading: isSearching } = useProductSearch(searchQuery);
 
   useEffect(() => {
     if (searchQuery) {
       setShowSearchResults(true);
+    } else {
+      setShowSearchResults(false);
     }
   }, [searchQuery]);
 
@@ -47,11 +51,10 @@ const Index = () => {
     if (!categories) return [];
     if (!searchQuery) return categories;
     
-    // Enhanced search using transliteration utility
     const searchCategories = categories.map(cat => ({
       ...cat,
       name: cat.name,
-      nameEn: cat.name // Map to appropriate English names if needed
+      nameEn: cat.name
     }));
     
     const exactMatch = findMatchingCategory(searchQuery, searchCategories);
@@ -59,7 +62,6 @@ const Index = () => {
       return [exactMatch];
     }
     
-    // Fallback to original filtering logic
     return categories.filter(category => 
       category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       category.description?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -93,6 +95,10 @@ const Index = () => {
     );
   }
 
+  const filteredCategories = getFilteredCategories();
+  const hasProducts = searchedProducts && searchedProducts.length > 0;
+  const hasCategories = filteredCategories.length > 0;
+
   return (
     <div>
       <Header />
@@ -104,20 +110,24 @@ const Index = () => {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Резултати за: "{searchQuery}"
             </h2>
-            <p className="text-gray-600 mb-2">
-              {getFilteredCategories().length > 0 
-                ? `Пронајдени се ${getFilteredCategories().length} категории` 
-                : 'Нема пронајдени резултати'}
-            </p>
-            <p className="text-sm text-gray-500 mb-4">
-              💡 Совет: Можете да пребарувате на кирилица или латиница (пр. "plocki" за плочки)
-            </p>
+            {isSearching ? (
+              <p className="text-gray-600">Се пребарува...</p>
+            ) : (
+              <p className="text-gray-600 mb-2">
+                {hasProducts 
+                  ? `Пронајдени се ${searchedProducts.length} производи` 
+                  : hasCategories
+                    ? `Пронајдени се ${filteredCategories.length} категории`
+                    : 'Нема пронајдени резултати'}
+              </p>
+            )}
             <Button 
               variant="outline" 
               onClick={() => setShowSearchResults(false)}
               className="mt-4"
+              asChild
             >
-              Прикажи ги сите категории
+              <Link to="/">Прикажи ги сите категории</Link>
             </Button>
           </div>
         </section>
@@ -125,6 +135,60 @@ const Index = () => {
 
       {/* Hero section - hide when showing search results */}
       {!showSearchResults && <Hero />}
+
+      {/* Product Search Results */}
+      {showSearchResults && hasProducts && (
+        <section className="py-16 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                Пронајдени производи
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {searchedProducts.map((product) => (
+                <Link key={product.id} to={`/product/${product.id}`}>
+                  <Card className="group hover:shadow-lg transition-shadow duration-300">
+                    <div className="relative overflow-hidden">
+                      <img 
+                        src={product.image_url || 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=300&h=200&fit=crop'}
+                        alt={product.name}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      {product.categories && (
+                        <Badge className="absolute top-4 right-4 bg-plumbing-blue text-white">
+                          {product.categories.name}
+                        </Badge>
+                      )}
+                    </div>
+                    <CardContent className="p-6">
+                      <h3 className="text-xl font-semibold mb-2 group-hover:text-plumbing-blue transition-colors">
+                        {product.name}
+                      </h3>
+                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                        {product.description}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg font-bold text-plumbing-blue">
+                          {product.price} ден
+                        </span>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="group-hover:bg-plumbing-blue group-hover:text-white"
+                        >
+                          Прегледај →
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Featured Products section - only show when not searching and when there are featured products */}
       {!showSearchResults && featuredProducts && featuredProducts.length > 0 && (
@@ -186,7 +250,7 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              {showSearchResults ? 'Резултати од пребарувањето' : 'Категории производи'}
+              {showSearchResults ? 'Категории' : 'Категории производи'}
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               {showSearchResults 
@@ -197,12 +261,12 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {getFilteredCategories().map((category) => (
+            {(showSearchResults ? filteredCategories : categories)?.map((category) => (
               <Link key={category.id} to={`/category/${category.slug}`}>
                 <Card className="group hover:shadow-lg transition-shadow duration-300">
                   <div className="relative overflow-hidden">
                     <img 
-                      src={getCategoryImage(category.slug)}
+                      src={getCategoryImage(category.slug || '')}
                       alt={category.name}
                       className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -227,14 +291,14 @@ const Index = () => {
             ))}
           </div>
 
-          {getFilteredCategories().length === 0 && showSearchResults && (
+          {showSearchResults && !hasProducts && !hasCategories && (
             <div className="text-center py-12">
-              <p className="text-gray-600 mb-2">Нема пронајдени категории за вашето пребарување.</p>
+              <p className="text-gray-600 mb-2">Нема пронајдени резултати за вашето пребарување.</p>
               <p className="text-sm text-gray-500 mb-4">
                 Проверете дали сте го напишале правилно зборот или пробајте со други зборови.
               </p>
-              <Button onClick={() => setShowSearchResults(false)}>
-                Прикажи ги сите категории
+              <Button asChild>
+                <Link to="/">Прикажи ги сите категории</Link>
               </Button>
             </div>
           )}
