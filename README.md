@@ -1,24 +1,33 @@
-# Welcome to your Lovable project
+# Project Overview
 
-## Project info
+## Access Credentials
 
-**URL**: https://lovable.dev/projects/6aff1a8a-c664-4389-b5a4-aebea821df56
+Use the following credentials **only for administrative actions** within the website.
+
+These credentials are required to **add, delete, and favorite products** via the admin panel:
+
+**Компанија → Администрација → Најави се како администратор**
+
+* **Email:** [hristijannaumoski3@gmail.com](mailto:hristijannaumoski3@gmail.com)
+* **Password:** Sheret1998$
+
+> ⚠️ **Security note:** These credentials are intended for administrative use only. If this repository is public, consider rotating the credentials and storing them securely using environment variables or a secrets manager.
+
+---
 
 ## How can I edit this code?
 
-There are several ways of editing your application.
+### Use your preferred IDE (Local development)
 
-**Use Lovable**
+You can clone this repository and work locally.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/6aff1a8a-c664-4389-b5a4-aebea821df56) and start prompting.
+**Requirements:**
 
-Changes made via Lovable will be committed automatically to this repo.
+* Node.js
+* npm
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Install Node.js using nvm if needed:
+[https://github.com/nvm-sh/nvm#installing-and-updating](https://github.com/nvm-sh/nvm#installing-and-updating)
 
 Follow these steps:
 
@@ -36,38 +45,42 @@ npm i
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Edit files directly in GitHub
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+* Navigate to the desired file(s).
+* Click the **Edit** button (pencil icon) at the top right of the file view.
+* Make your changes and commit them.
 
-**Use GitHub Codespaces**
+### Use GitHub Codespaces
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+* Open the repository main page.
+* Click the **Code** button.
+* Select the **Codespaces** tab.
+* Click **New codespace** to launch an online development environment.
+* Edit files, then commit and push your changes.
+
+---
 
 ## What technologies are used for this project?
 
 This project is built with:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+* Vite
+* TypeScript
+* React
+* shadcn-ui
+* Tailwind CSS
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/6aff1a8a-c664-4389-b5a4-aebea821df56) and click on Share -> Publish.
+## Deployment
 
-## Can I connect a custom domain to my Lovable project?
+Deploy the project using your preferred hosting provider that supports modern frontend frameworks (for example: Vercel, Netlify, or similar).
 
-Yes, you can!
+Build command:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```sh
+npm run build
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+The production-ready files will be generated in the `dist/` directory.
