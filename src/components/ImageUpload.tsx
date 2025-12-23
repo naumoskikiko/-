@@ -2,6 +2,7 @@
 import { useState, useRef, DragEvent } from 'react';
 import { Upload, X, Image } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
 
 interface ImageUploadProps {
   value: string;
@@ -44,9 +45,27 @@ const ImageUpload = ({ value, onChange, placeholder = "Повлечете сли
     setIsUploading(true);
     
     try {
-      // Create a local URL for the image
-      const imageUrl = URL.createObjectURL(file);
-      onChange(imageUrl);
+      // Generate unique file name
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
+      const filePath = `products/${fileName}`;
+
+      // Upload to Supabase Storage
+      const { error: uploadError } = await supabase.storage
+        .from('product-images')
+        .upload(filePath, file);
+
+      if (uploadError) {
+        console.error('Error uploading image:', uploadError);
+        throw uploadError;
+      }
+
+      // Get public URL
+      const { data } = supabase.storage
+        .from('product-images')
+        .getPublicUrl(filePath);
+
+      onChange(data.publicUrl);
     } catch (error) {
       console.error('Error uploading image:', error);
     } finally {
