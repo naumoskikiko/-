@@ -17,9 +17,8 @@ const Header = () => {
     { name: 'Фитинзи', nameEn: 'Fittings', path: '/category/fittings' },
     { name: 'Славини', nameEn: 'Faucets', path: '/category/faucets' },
     { name: 'Бојлери', nameEn: 'Water Heaters', path: '/category/water-heaters' },
-    { name: 'Санитарии', nameEn: 'Sanitary Ware', path: '/category/sanitary-ware' },
-    { name: 'Плочки', nameEn: 'Tiles', path: '/category/tiles' },
-    { name: 'Ламинати', nameEn: 'Laminates', path: '/category/laminates' },
+    { name: 'Санитарија', nameEn: 'Sanitary Ware', path: '/category/sanitary-ware' },
+    { name: 'Плочки и Ламинати', nameEn: 'Tiles and Laminates', path: '/category/tiles-laminates' },
     { name: 'Додатоци', nameEn: 'Accessories', path: '/category/accessories' }
   ];
 

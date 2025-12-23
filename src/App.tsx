@@ -17,8 +17,6 @@ import FittingsCategory from "./pages/FittingsCategory";
 import FaucetsCategory from "./pages/FaucetsCategory";
 import WaterHeatersCategory from "./pages/WaterHeatersCategory";
 import SanitaryWareCategory from "./pages/SanitaryWareCategory";
-import TilesCategory from "./pages/TilesCategory";
-import LaminatesCategory from "./pages/LaminatesCategory";
 import TilesLaminatesCategory from "./pages/TilesLaminatesCategory";
 import AccessoriesCategory from "./pages/AccessoriesCategory";
 
@@ -43,8 +41,6 @@ const App = () => (
           <Route path="/category/faucets" element={<FaucetsCategory />} />
           <Route path="/category/water-heaters" element={<WaterHeatersCategory />} />
           <Route path="/category/sanitary-ware" element={<SanitaryWareCategory />} />
-          <Route path="/category/tiles" element={<TilesCategory />} />
-          <Route path="/category/laminates" element={<LaminatesCategory />} />
           <Route path="/category/tiles-laminates" element={<TilesLaminatesCategory />} />
           <Route path="/category/accessories" element={<AccessoriesCategory />} />
           <Route path="*" element={<NotFound />} />

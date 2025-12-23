@@ -74,8 +74,7 @@ const Index = () => {
       'water-heaters': 'https://images.unsplash.com/photo-1622905810719-1cc9e0f02b09?w=400&h=300&fit=crop',
       'sanitary-ware': 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop',
       'accessories': 'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=400&h=300&fit=crop',
-      'tiles': 'https://images.unsplash.com/photo-1502005229762-cf1b2da7c1b6?w=400&h=300&fit=crop',
-      'laminates': 'https://images.unsplash.com/photo-1558618047-f4b511a285a5?w=400&h=300&fit=crop'
+      'tiles-laminates': 'https://images.unsplash.com/photo-1502005229762-cf1b2da7c1b6?w=400&h=300&fit=crop'
     };
     return imageMap[slug] || 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=300&fit=crop';
   };

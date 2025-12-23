@@ -20,9 +20,8 @@ export const categoryMappings = {
   'Фитинзи': ['fitinzi', 'fittings'],
   'Славини': ['slavini', 'faucets'],
   'Бојлери': ['bojleri', 'boilers', 'water-heaters'],
-  'Санитарии': ['sanitarii', 'sanitary', 'sanitary-ware'],
-  'Плочки': ['plocki', 'plochki', 'pločki', 'tiles'],
-  'Ламинати': ['laminati', 'laminates'],
+  'Санитарија': ['sanitarija', 'sanitary', 'sanitary-ware'],
+  'Плочки и Ламинати': ['plocki', 'plochki', 'pločki', 'tiles', 'laminati', 'laminates', 'tiles-laminates'],
   'Додатоци': ['dodatoci', 'dodatozi', 'dodaci', 'accessories']
 };
 
